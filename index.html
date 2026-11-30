@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario de adviento para Miriam</title>
+<style>
+:root{--bg:#fff0f5;--card:#fff;--ink:#5a1f3a;--pink:#e8588f;--soft:#f9c6da;--sub:#9a5a77;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1220;--card:#3b1a2d;--ink:#ffe3ee;--pink:#ff7fb0;--soft:#7a2f55;--sub:#f2b3c9}}
+:root[data-theme="dark"]{--bg:#2a1220;--card:#3b1a2d;--ink:#ffe3ee;--pink:#ff7fb0;--soft:#7a2f55;--sub:#f2b3c9}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;padding:20px 14px 40px;min-height:100%}
+h1{text-align:center;font-size:1.6rem;margin:8px 0 4px}
+.sub{text-align:center;color:var(--sub);margin:0 0 20px;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px;margin:0 auto}
+.door{aspect-ratio:1;border:0;border-radius:14px;background:var(--pink);color:#fff;font:700 1.4rem Georgia,serif;cursor:pointer;box-shadow:0 3px 0 var(--soft)}
+.door.locked{background:var(--soft);color:var(--sub);box-shadow:none}
+.door.open{background:var(--card);color:var(--pink);border:2px solid var(--pink)}
+.panel{position:fixed;inset:0;background:rgba(90,31,58,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.panel.show{display:flex}
+.box{background:var(--card);border-radius:20px;padding:26px 22px;max-width:380px;width:100%;text-align:center}
+.box h2{margin:6px 0 10px;color:var(--pink);font-size:1.4rem}
+.box p{margin:0 0 16px}
+.btn{display:inline-block;background:#1db954;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-family:system-ui,sans-serif;font-weight:600}
+.close{display:block;margin:16px auto 0;background:none;border:0;color:var(--sub);font:inherit;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>💗 Calendario de adviento 💗</h1>
+<p class="sub">para Miriam</p>
+<div class="grid" id="grid"></div>
+<div class="panel" id="panel"><div class="box" id="box"></div></div>
+<script>
+const days={
+1:{title:"💌 Buenos días princesa",text:"Bienvenida a tu calendario de adviento 🎀 Esta canción es para ti 🎶",link:"https://open.spotify.com/track/5eLjDircDbO3m76V0OHYNN?si=7sjH2C4XQLCp5y6piXH3MQ&utm_source=copy-link"}
+};
+const opened=new Set();
+const isOpen=n=>new Date()>=new Date(2026,11,n);
+const grid=document.getElementById('grid'),panel=document.getElementById('panel'),box=document.getElementById('box');
+for(let i=1;i<=24;i++){
+  const b=document.createElement('button');
+  b.className='door'+(isOpen(i)?'':' locked');
+  b.textContent=i;
+  b.onclick=()=>{
+    const d=days[i];
+    if(!isOpen(i)){box.innerHTML='<div style="font-size:2.4rem">🔒</div><h2>Día '+i+'</h2><p>Este día todavía está cerrado. Se abre el '+i+' de diciembre 💕</p><button class="close" id="c">Cerrar</button>';}
+    else if(!d){box.innerHTML='<div style="font-size:2.4rem">🎀</div><h2>Día '+i+'</h2><p>Todavía es sorpresa… vuelve pronto 💕</p><button class="close" id="c">Cerrar</button>';}
+    else{opened.add(i);b.classList.add('open');
+      box.innerHTML='<div style="font-size:2.4rem">🌸</div><h2>'+d.title+'</h2><p>'+d.text+'</p><a class="btn" href="'+d.link+'" target="_blank" rel="noopener">▶ Escuchar en Spotify</a><button class="close" id="c">Cerrar</button>';}
+    panel.classList.add('show');
+    document.getElementById('c').onclick=()=>panel.classList.remove('show');
+  };
+  grid.appendChild(b);
+}
+panel.onclick=e=>{if(e.target===panel)panel.classList.remove('show')};
+</script>
+</body>
+</html>
